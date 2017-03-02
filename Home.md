@@ -9,3 +9,21 @@ Welcome to the **be_scan** wiki!
 *be_scan* is intended to be used in a map/reduce cluster where media images are in a distributed file system such as HDFS.
 
 Artifacts from new classes may be scanned by adding new scanner classes to the API, then re-scanning.
+
+## Download
+
+    git clone https://github.com/NPS-DEEP/be_scan.git
+
+## Setup
+The build environment and requisite packages must be installed.  For an example of packages that may be required, please see [Installing hashdb](https://github.com/NPS-DEEP/hashdb/wiki/Installing-hashdb).
+
+## Build and install locally
+
+    cd be_scan
+    ./bootstrap.sh
+    ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+    make
+    make install
+
+## Build and install as administrator
+Same as installing locally, but for `configure`, just type `./configure`.
