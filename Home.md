@@ -4,7 +4,7 @@ Welcome to the **be_scan** wiki!
 
 * *be_scan* stores classes of artifacts in a Cassandra database.
 * The Cassandra DB store can be replaced with another back end.
-* The scanners are written in C++ and are adapted directly from the scanners in *bulk_extractor*.
+* The scanners are written in C++ and are adapted directly from scanners in *bulk_extractor*.
 
 *be_scan* is intended to be used in a map/reduce cluster where media images are in a distributed file system such as HDFS.
 
