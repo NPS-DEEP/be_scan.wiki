@@ -18,6 +18,8 @@ Artifacts from new classes may be scanned by adding new scanner classes to the A
 ## Setup
 The build environment and requisite packages must be installed.  For an example of packages that may be required, please see [Installing hashdb](https://github.com/NPS-DEEP/hashdb/wiki/Installing-hashdb).
 
+For Cassandra, *be_scan* uses the DataStax C++ driver.  Install package from http://downloads.datastax.com/cpp-driver/ or build from source, http://datastax.github.io/cpp-driver/topics/building/, see https://github.com/datastax/cpp-driver.  For simple testing, include DataStax header file [cassandra.h](https://github.com/datastax/cpp-driver/blob/master/include/cassandra.h).
+
 ## Build and install locally
 
     cd be_scan
