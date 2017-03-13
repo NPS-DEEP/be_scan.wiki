@@ -30,3 +30,6 @@ For Cassandra, *be_scan* uses the DataStax C++ driver.  Install package from htt
 
 ## Build and install as administrator
 Same as installing locally, but for `configure`, just type `./configure`.
+
+## Build with an alternate DB backend
+*be_scan* can store artifacts in an alternate DB backend.  Type `configure --help` and look for `db_backend` for alternatives available.  Currently, `cassandra` and `stdout_db` are provided.  More backends may be added, see file `src/db.hpp`.
