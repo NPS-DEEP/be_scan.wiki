@@ -33,3 +33,12 @@ Same as installing locally, but for `configure`, just type `./configure`.
 
 ## Build with an alternate DB backend
 *be_scan* can store artifacts in an alternate DB backend.  Type `configure --help` and look for `db_backend` for alternatives available.  Currently, `cassandra` and `stdout_db` are provided.  More backends may be added, see file `src/db.hpp`.  The default is `db_backend=cassandra`.
+
+## Using *be_scan* with Java
+To use the Java bindings your Java program must:
+
+* Compile and link against the `be_scan_jni.jar` file.  This file is located under the `share` directory set by `configure`, for example `$home/local/share`.
+* Load the `libbe_scan_jni.so` shared object file.  This file is located under the `lib` directory set by `configure`, for example `$home/local/lib`.
+
+Example usage is available in file `java_bindings/Tests.java`.
+
