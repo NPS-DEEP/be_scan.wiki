@@ -24,12 +24,15 @@ For Cassandra, *be_scan* uses the DataStax C++ driver.  Install package from htt
 
     cd be_scan
     ./bootstrap.sh
-    ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+    mkdir build; cd build
+    ../configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
     make
     make install
 
+The build may be checked by typing `make check`.  All tests should pass.
+
 ## Build and install as administrator
-Same as installing locally, but for `configure`, just type `./configure`.
+Same as installing locally, but for `configure`, just type `../configure`.
 
 ## Build with an alternate DB backend
 *be_scan* can store artifacts in an alternate DB backend.  Type `configure --help` and look for `db_backend` for alternatives available.  Currently, `cassandra` and `stdout_db` are provided.  More backends may be added, see file `src/db.hpp`.  The default is `db_backend=cassandra`.
@@ -42,3 +45,5 @@ To use the Java bindings your Java program must:
 
 Example usage is available in file `java_bindings/Tests.java`.
 
+## Using *be_scan* with C++
+Link against `libbe_scan.so`.  This file is located under the `lib` directory set by `configure`, for example `$home/local/lib`.
