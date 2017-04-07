@@ -34,9 +34,6 @@ The build may be checked by typing `make check`.  All tests should pass.
 ## Build and install as administrator
 Same as installing locally, but for `configure`, just type `../configure`.
 
-## Build with an alternate DB backend
-*be_scan* can store artifacts in an alternate DB backend.  Type `configure --help` and look for `db_backend` for alternatives available.  Currently, `cassandra` and `stdout_db` are provided.  More backends may be added, see file `src/db.hpp`.  The default is `db_backend=cassandra`.
-
 ## Using *be_scan* with Java
 To use the Java bindings your Java program must:
 
