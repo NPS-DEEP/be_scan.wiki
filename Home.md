@@ -44,13 +44,10 @@ To use the Java bindings your Java program must:
 * Load the `libbe_scan_jni.so` shared object file when your Java code starts to run.  This file is located under the `lib` directory set by `configure`, for example `$home/local/lib`.
 
 ## Running *be_scan* with Python
-The `PYTHONPATH` system variable may be set to allow the *be_scan* library and python binding to be visible at the command prompt.  The path to these depend on the directory set by `configure`.  Here are likely settings for a user and administrator installation:
+The `PYTHONPATH` system variable may be set to allow *be_scan* interface files `be_scan.py` and `_be_scan.so` to be visible at the command prompt.  The path to these resources depends on the prefix path set by `configure`.  We recommend that you add your `PYTHONPATH` settings to your `~/.bashrc` file for easy access to these resources.  Here are likely settings:
 
-* Example user setting: The *be_scan.py* interface can be made available by typing `export PYTHONPATH=~/local/lib/python2.7/site-packages:~/local/lib64/python2.7/site-packages`, which provides access the installed `python.py` and `_python.so` resources, respectively.
-
-* Example administrator setting: The *be_scan.py* interface can be made available by typing `export PYTHONPATH=/usr/local/lib/python2.7/site-packages:/usr/local/lib64/python2.7/site-packages`, which provides access the installed `python.py` and `_python.so` resources, respectively.
-
-Please see output from `make install` to find your paths if they are different.  If you like, you might put these settings in your `~/.bashrc` file.
+* Example user setting: `export PYTHONPATH=~/local/lib/python2.7/site-packages:~/local/lib64/python2.7/site-packages`.
+* Example administrator setting: `export PYTHONPATH=/usr/local/lib/python2.7/site-packages:/usr/local/lib64/python2.7/site-packages`.
 
 ## Running *be_scan* with C++
 Compile against header file `be_scan.hpp`.  Link against shared object library file `libbe_scan.so`.  These files are installed by running `make install` into directories set by `configure`, for example `$HOME/local/include` and `$HOME/local/lib`.
