@@ -33,7 +33,7 @@ Same as installing locally, but for `configure`, just type `../configure`.
 ## Using the *be_scan* interfaces
 The *be_scan* interfaces include the scanner itself and returned artifact data.  Here is a typical work flow:
 * Create a scanner instance by passing in the set of scanners to use (currently, only email) and a buffer of data to scan.
-* Obtain and use artifacts by calling `next_artifact` (Python or C++) or `nextArtifact` (Java) until you get an empty artifact, meaning the scanning is done.
+* Obtain and use artifacts by calling `next()` until you get an empty artifact, meaning the scanning is done.
 
 For example usage, please see the unit test files at `test/basic_tests.cpp`, `python_bindings/test_be_scan.py`, or `java_bindings/Tests.java`.
 
@@ -54,5 +54,9 @@ The `PYTHONPATH` system variable may be set to allow *be_scan* interface files `
 ### C++
 Compile against header file `be_scan.hpp`.  Link against shared object library file `libbe_scan.so`.  These files are installed by running `make install` into directories set by `configure`, for example `$HOME/local/include` and `$HOME/local/lib`.
 
-## *artscan*
-*be_scan* comes with *artscan*, a tool useful for scanning for an artifact at a particular position in a file.  This tool is available for spot-checking and validation.  This tool is written in Python.  To install it, please perform the *be_scan* library setup for Python, and also set your `PATH` variable to point to it.  For a user setting install, this might be: `export PATH=$HOME/local/bin:$PATH`.  For an administrator setting install, *artscan* should already be visible.
+## *be_scan* Tools
+*be_scan* provides the following tool:
+
+* *artscan.py* -- Scan a file for artifacts.
+
+To install this tool, please perform the *be_scan* library setup for Python, described above, and also please set your `PATH` variable to point to the *bin/* directory where it is installed.  For a user setting install, this might be: `export PATH=$HOME/local/bin:$PATH`.  For an administrator setting install, the *artscan.py* tool should already be visible.
