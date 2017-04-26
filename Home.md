@@ -9,6 +9,8 @@ Welcome to the **be_scan** wiki!
 
 *be_scan* is intended for use in a **map/reduce** cluster where media images are in a distributed file system such as HDFS.
 
+*be_scan* is intended for Linux-based systems such as CentOS, Fedora, Red Hat, and **not** for MacOS or Windows.
+
 Currently, *be_scan* contains an email scanner and a zip/gzip decompression scanner.
 
 ## Download
