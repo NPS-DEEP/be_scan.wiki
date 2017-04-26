@@ -18,7 +18,7 @@ Currently, *be_scan* contains an email scanner and a zip/gzip decompression scan
     git clone https://github.com/NPS-DEEP/be_scan.git
 
 ## Setup
-The build environment and requisite packages must be installed.  For an example of packages that may be required, please see [Installing hashdb](https://github.com/NPS-DEEP/hashdb/wiki/Installing-hashdb).
+The build environment and requisite packages must be installed.  For an example of packages that may be required, please see [Installing hashdb](https://github.com/NPS-DEEP/hashdb/wiki/Installing-hashdb).  Additionally, flex is required.
 
 ## Build and install locally
 
