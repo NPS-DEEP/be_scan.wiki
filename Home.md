@@ -5,9 +5,11 @@ Welcome to the **be_scan** wiki!
 * *be_scan* finds classes of artifacts such as email addresses.
 * *be_scan* is written in C++ and uses scanners adapted from scanners in *bulk_extractor*.
 * The *be_scan* library offers **C++**, **Python**, and **Java** interfaces.
-* In future, *be_scan* will support **decompression** such as zip decompression.
+* *be_scan* supports **decompression** such as zip decompression.
 
 *be_scan* is intended for use in a **map/reduce** cluster where media images are in a distributed file system such as HDFS.
+
+Currently, *be_scan* contains an email scanner and a zip/gzip decompression scanner.
 
 ## Download
 
@@ -32,8 +34,8 @@ Same as installing locally, but for `configure`, just type `../configure`.
 
 ## Using the *be_scan* interfaces
 The *be_scan* interfaces include the scanner itself and returned artifact data.  Here is a typical work flow:
-* Create a scanner instance by passing in the set of scanners to use (currently, only email) and a buffer of data to scan.
-* Obtain and use artifacts by calling `next()` until you get an empty artifact, meaning the scanning is done.
+* Create a scanner instance by passing in the set of scanners to use and a buffer of data to scan.  Call `available_scanners` for a complete list.
+* Obtain and use artifacts by calling `next()` until you get an empty artifact, meaning the scanning is done.  Artifacts from decompression (zip/gzip) contain buffers that must be cleared or else you will have a memory leak.  Specifically, if `has_new_buffer()` is `true` then call `delete_new_buffer`.
 
 For example usage, please see the unit test files at `test/basic_tests.cpp`, `python_bindings/test_be_scan.py`, or `java_bindings/Tests.java`.
 
