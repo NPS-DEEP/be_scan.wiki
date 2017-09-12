@@ -31,6 +31,8 @@ The build environment and requisite packages must be installed.  For an example 
 
 The build may be checked by typing `make check`.  All tests should pass.
 
+Currently, `make install` must be run before `make check` for Python tests to pass.
+
 ## Build and install as administrator
 Same as installing locally, but for `configure`, just type `../configure`.
 
