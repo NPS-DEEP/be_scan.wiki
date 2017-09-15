@@ -2,14 +2,16 @@ Welcome to the **be_scan** wiki!
 
 *be_scan* is a scanner library for finding **forensic artifacts** in data.  Here are some features:
 
-* *be_scan* finds classes of artifacts such as email addresses.
+* The *be_scan* library decouples heavyweight compute-intensive scanning from artifact management, allowing you to handle artifacts your own way using **Python** or **Java**.
+* *be_scan* finds *classes* of artifacts such as *email* addresses.
 * *be_scan* is written in C++ and uses scanners adapted from scanners in *bulk_extractor*.
 * The *be_scan* library offers **C++**, **Python**, and **Java** interfaces.
 * *be_scan* supports **decompression** such as zip decompression.
+* *be_scan* uses the simplified **lightgrep_wrapper** library, so adding new scanners or porting scanners from **bulk_extractor** is straightforward.
 
-*be_scan* is intended for use in a **map/reduce** cluster where media images are in a distributed file system such as HDFS.
+*be_scan* works well in a **map/reduce** cluster where media images are in a distributed file system such as HDFS.  For example a Spark Java implementation of an earlier version of the **Java** *be_scan* library is here: https://github.com/NPS-DEEP/big_data_test/blob/master/be_scan_spark2/src/main/java/edu/nps/deep/be_scan_spark2/BEScanSplitReader.java.
 
-*be_scan* is intended for Linux-based systems such as CentOS, Fedora, Red Hat, and **not** for MacOS or Windows.
+*be_scan* is intended for Linux-based systems such as CentOS, Fedora, Red Hat.  Although *be_scan* has not been ported to work with MacOS or Windows, the port should be straightforward.  Specifically, *be_scan* uses pthreads for locking the artifacts list.
 
 Currently, *be_scan* contains an email scanner and a zip/gzip decompression scanner.
 
