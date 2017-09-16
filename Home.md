@@ -9,11 +9,13 @@ Welcome to the **be_scan** wiki!
 * *be_scan* supports **decompression** such as zip decompression.
 * *be_scan* uses the simplified **lightgrep_wrapper** library, so adding new scanners or porting scanners from **bulk_extractor** is straightforward.
 
-*be_scan* works well in a **map/reduce** cluster where media images are in a distributed file system such as HDFS.  For example a Spark Java implementation of an earlier version of the **Java** *be_scan* library is here: https://github.com/NPS-DEEP/big_data_test/blob/master/be_scan_spark2/src/main/java/edu/nps/deep/be_scan_spark2/BEScanSplitReader.java.
+Currently, *be_scan* contains an **email** scanner and **zip** and **gzip** decompression scanners.
 
-*be_scan* is intended for Linux-based systems such as CentOS, Fedora, Red Hat.  Although *be_scan* has not been ported to work with MacOS or Windows, the port should be straightforward.  Specifically, *be_scan* uses pthreads for locking the artifacts list.
+*be_scan* works well in a system with **multiple processors** because scanners run concurrently.  For example the **Python** `artscan_multi.py` tool which uses multiprocessing to run multiple scanners is available here: be_scan/python_bindings/artscan_multi.py.
 
-Currently, *be_scan* contains an email scanner and a zip/gzip decompression scanner.
+*be_scan* works well in a **map/reduce** cluster where media images are in a distributed file system such as HDFS.  For example a *be_scan* implementation running **Spark** and **Hadoop** using an earlier version of the **Java** *be_scan* library is available here: https://github.com/NPS-DEEP/big_data_test/blob/master/be_scan_spark2/src/main/java/edu/nps/deep/be_scan_spark2/BEScanSplitReader.java.
+
+*be_scan* runs on Linux-based systems such as CentOS, Fedora, Red Hat.  Although *be_scan* has not been ported to work with MacOS or Windows, the port should be straightforward.
 
 ## Download
 
@@ -63,8 +65,9 @@ The `PYTHONPATH` system variable may be set to allow *be_scan* interface files `
 Compile against header file `be_scan.hpp`.  Link against shared object library file `libbe_scan.so`.  These files are installed by running `make install` into directories set by `configure`, for example `$HOME/local/include` and `$HOME/local/lib`.
 
 ## *be_scan* Tools
-*be_scan* provides the following tool:
+*be_scan* provides the following tools:
 
-* *artscan.py* -- Scan a file for artifacts.
+* *artscan.py* -- Scan a file for artifacts, recursively scanning into uncompressed zip and gzip regions.
+* *artscan_multi.py* -- Same as *artscan.py* but with multiple concurrent processes for improved performance.
 
-To install this tool, please perform the *be_scan* library setup for Python, described above, and also please set your `PATH` variable to point to the *bin/* directory where it is installed.  For a user setting install, this might be: `export PATH=$HOME/local/bin:$PATH`.  For an administrator setting install, the *artscan.py* tool should already be visible.
+To install these tools, please perform the *be_scan* library setup for Python, described above, and also please set your `PATH` variable to point to the *bin/* directory where it is installed.  For a user setting install, this might be: `export PATH=$HOME/local/bin:$PATH`.  For an administrator setting install, the *artscan.py* tool should already be visible.
