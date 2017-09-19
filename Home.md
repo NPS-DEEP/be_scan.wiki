@@ -7,13 +7,15 @@ Welcome to the **be_scan** wiki!
 * *be_scan* is written in C++ and uses scanners adapted from scanners in *bulk_extractor*.
 * The *be_scan* library offers **C++**, **Python**, and **Java** interfaces.
 * *be_scan* supports **decompression** such as zip decompression.
-* *be_scan* uses the simplified **lightgrep_wrapper** library, so adding new scanners or porting scanners from **bulk_extractor** is straightforward.
+* *be_scan* uses the simplified [**NPS-DEEP lightgrep_wrapper**](https://github.com/NPS-DEEP/lightgrep_wrapper) library, so adding new scanners or porting scanners from **bulk_extractor** is straightforward.
 
 Currently, *be_scan* contains an **email** scanner and **zip** and **gzip** decompression scanners.
 
+**Multiple Processors**:
 *be_scan* works well in a system with **multiple processors** because scanners run concurrently.  For example the **Python** `artscan_multi.py` tool which uses multiprocessing to run multiple scanners is available here: be_scan/python_bindings/artscan_multi.py.
 
-*be_scan* works well in a **map/reduce** cluster where media images are in a distributed file system such as HDFS.  For example a *be_scan* implementation running **Spark** and **Hadoop** using an earlier version of the **Java** *be_scan* library is available here: https://github.com/NPS-DEEP/big_data_test/blob/master/be_scan_spark2/src/main/java/edu/nps/deep/be_scan_spark2/BEScanSplitReader.java.
+**Map/Reduce**:
+*be_scan* works well in a **map/reduce** cluster where media images are in a distributed file system such as HDFS.  For example a *be_scan* implementation running **Java** *be_scan* with **Spark** and **Hadoop** on a compute cluster is available here: https://github.com/NPS-DEEP/spark_be_scan.
 
 *be_scan* runs on Linux-based systems such as CentOS, Fedora, Red Hat.  Although *be_scan* has not been ported to work with MacOS or Windows, the port should be straightforward.
 
