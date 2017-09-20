@@ -10,7 +10,7 @@ The `scanner_data_t` structure gets passed to your regex handler.  It contains a
 * `buffer` contains the buffer being scanned.  You may pass it along with `previous_buffer` to `lw::read_buffer` to obtain artifact bytes and context bytes.
 * `previous_buffer` contains any amount of the previous buffer adjoining `buffer` so that you may pass it along with `previous_buffer` to `lw::read_buffer` to obtain artifact bytes and context bytes.
 
-# Modifying `scan_your_scanner.cpp`
+# Creating `scan_<your scanner>.cpp`
 
 * Please use a unique namespace for your scanner to keep it well separated from other scanners.
 * Write your regular expression callback function handlers, one per regex, or one handler if your expressions can use the same handler.  The general form is:
@@ -26,13 +26,12 @@ The `scanner_data_t` structure gets passed to your regex handler.  It contains a
 
   where `lw_scanner_program` is the the scanner program you will add your regular expressions and handlers to.  This function will call `lw_scanner_program.add_regex` for each regex you want to add.  For `add_regex` syntax, please see https://github.com/NPS-DEEP/lightgrep_wrapper/wiki/lightgrep_wrapper-API.  Basically, it includes the regex, the regex character encoding, control flags, and the callback function pointer.
 
+For examples of existing scanners please see [scan_email.cpp](https://github.com/NPS-DEEP/be_scan/blob/master/src/scan_email.cpp) for the *email* scanner or [scan_uncompression.cpp](https://github.com/NPS-DEEP/be_scan/blob/master/src/scan_uncompression.cpp) for the *uncompression* scanner.
+
 # Modifying `scanners.hpp`
 * Add your `your_regex_handler` functions and your `add_your_regex` function headers into `scanners.hpp` using your namespace.
 
 # Modifying `scanners.cpp`
-* Add your scanner name to the list of available scanners in `available_scanners`.
-* Add the call to your `add_your_regex` function.  Make it conditional on whether the user requested your scanner.
-
-
-
+* Add your scanner name to the list of available scanners in the `available_scanners` variable.
+* Add the call to your `add_your_regex` function.  Make its invocation conditional on whether the user requested your scanner.
 
