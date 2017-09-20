@@ -6,7 +6,7 @@ Use *be_scan* to scan streams of data for digital forensic artifacts.  Use **C++
 
 This section describes all interfaces using a pseudocode syntax.
 # General Support
-Obtain the *be_scan* version and the list of available scanners.
+Obtain the *be_scan* version and the list of available scanners:
 
 * `version = version()`
 
