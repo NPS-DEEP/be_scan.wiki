@@ -35,3 +35,5 @@ For examples of existing scanners please see [scan_email.cpp](https://github.com
 * Add your scanner name to the list of available scanners in the `available_scanners` variable.
 * Add the call to your `add_your_regex` function.  Make its invocation conditional on whether the user requested your scanner.
 
+# Modifying `src/makefile.am`
+Add your new `scan_<your scanner>.cpp` filename to the list of files that contain code that goes into the *be_scan* library.
