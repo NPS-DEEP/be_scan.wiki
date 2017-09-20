@@ -10,7 +10,7 @@ The `scanner_data_t` structure gets passed to your regex handler.  It contains a
 * `buffer` contains the buffer being scanned.  You may pass it along with `previous_buffer` to `lw::read_buffer` to obtain artifact bytes and context bytes.
 * `previous_buffer` contains any amount of the previous buffer adjoining `buffer` so that you may pass it along with `previous_buffer` to `lw::read_buffer` to obtain artifact bytes and context bytes.
 
-# Modifying `scan_*.cpp`
+# Modifying `scan_your_scanner.cpp`
 
 * Please use a unique namespace for your scanner to keep it well separated from other scanners.
 * Write your regular expression callback function handlers, one per regex, or one handler if your expressions can use the same handler.  The general form is:
