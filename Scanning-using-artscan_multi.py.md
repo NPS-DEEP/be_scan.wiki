@@ -1,7 +1,14 @@
 `artscan_multi.py` is an artifact scanner tool that uses *be_scan*, recursion down Forensic Paths, and multiple processors to scan for forensic artifacts in media images.
 
 # Input
-Input takes the filename of a raw media image.  Optional parameters control the set of selected scanners, the recursion depth, and output verbosity.
+Input takes the filename of a raw media image.
+
+Optional input consists of:
+
+* The set of scanners to use, all scanners by default.
+* The maximum recursion depth for the forensic path.
+* Verbosity of runtime status.
+* A regex file containing a list of custom regular expressions to scan for.
 
 # Output
 Output consists of all artifacts found, formatted as follows:
@@ -23,22 +30,25 @@ The uncompressed data may have an email artifact at offset 50 which may show up 
 # Usage
 Here is the `artscan_multi.py` usage output:
 
-    usage: artscan_multi.py [-h] [-e ENABLED_SCANNERS] [-d {1,2,3,4,5,6,7}]
-                            [-v {0,1,2}]
+     usage: artscan_multi.py [-h] [-e ENABLED_SCANNERS] [-d {1,2,3,4,5,6,7}]
+                            [-v {0,1,2}] [-c CUSTOM_REGEX_FILE]
                             filename
     
-    Scan a file for forensic artifacts, multiple processes.
+    Scan a file for forensic artifacts using multiple processes and recursion.
     
     positional arguments:
-      filename              file to scan
+      filename              the file to scan
     
     optional arguments:
       -h, --help            show this help message and exit
       -e ENABLED_SCANNERS, --enabled_scanners ENABLED_SCANNERS
                             enable specific scanners, default: 'email
-                            uncompression'
+                            uncompression custom_regex'
       -d {1,2,3,4,5,6,7}, --recursion_depth {1,2,3,4,5,6,7}
                             recursively scan into decompressed regions
       -v {0,1,2}, --verbose {0,1,2}
                             show runtime status, 0=none, 1=scan status, 2=scan
                             status plus all the bytes being scanned
+      -c CUSTOM_REGEX_FILE, --custom_regex_file CUSTOM_REGEX_FILE
+                            a file containing custom regular expressions to scan
+                            for
