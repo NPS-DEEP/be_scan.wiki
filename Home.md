@@ -12,10 +12,10 @@ Welcome to the **be_scan** wiki!
 Currently, *be_scan* contains an **email** scanner and **zip** and **gzip** decompression scanners.
 
 **Multiple Processors**:
-*be_scan* works well in a system with **multiple processors** because scanners run concurrently.  For example the **Python** `artscan_multi.py` tool which uses multiprocessing to run multiple scanners is available here: be_scan/python_bindings/artscan_multi.py.
+*be_scan* works well in a system with **multiple processors** because scanners run concurrently.  For example **Python** tool [artscan_multi.py](https://github.com/NPS-DEEP/be_scan/blob/master/python_bindings/artscan_multi.py) uses *be_scan* to recursively scan a media image file using multiple processors to find artifacts.  For instructions on using this tool, please see [[Scanning using artscan_multi.py]].
 
 **Map/Reduce**:
-*be_scan* works well in a **map/reduce** cluster where media images are in a distributed file system such as HDFS.  For example a *be_scan* implementation of **Java** *be_scan* with **Spark** and **Hadoop** on a compute cluster is available here: https://github.com/NPS-DEEP/spark_be_scan.
+*be_scan* works well in a compute cluster where media images are in a distributed file system such as **HDFS**.  For example a **Java**-based scanner using *be_scan* with **Spark** and **Hadoop** on a compute cluster is available here: [*spark_be_scan*](https://github.com/NPS-DEEP/spark_be_scan).
 
 *be_scan* runs on Linux-based systems such as CentOS, Fedora, Red Hat.  Although *be_scan* has not been ported to work with MacOS or Windows, the port should be straightforward.
 
@@ -24,7 +24,17 @@ Currently, *be_scan* contains an **email** scanner and **zip** and **gzip** deco
     git clone https://github.com/NPS-DEEP/be_scan.git
 
 ## Setup
-The build environment and requisite packages must be installed.  For an example of packages that may be required, please see [Installing hashdb](https://github.com/NPS-DEEP/hashdb/wiki/Installing-hashdb).
+The build environment and requisite packages must be installed.  The following setup is recommended for Fedora 25.  For your system, syntax may vary:
+
+    sudo dnf update
+    sudo dnf groupinstall development-tools
+    sudo dnf install gcc-c++
+    sudo dnf install openssl-devel
+    sudo dnf install bzip2-devel
+    sudo dnf install zlib-devel
+    sudo dnf install swig
+    sudo dnf install python-devel
+    sudo dnf install libtool
 
 ## Build and install locally
 
