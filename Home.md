@@ -52,6 +52,9 @@ Currently, `make install` must be run before `make check` for Python tests to pa
 ## Build and install as administrator
 Same as installing locally, but for `configure`, just type `../configure`.
 
+## Tests
+You may validate your **C++**, **Python**, and **Java** installation by typing `make check`.  You must type `make install` first for Python tests to pass because Python tests require packages from `PYTHONPATH`.
+
 ## Using the *be_scan* interfaces
 The *be_scan* interfaces include the scanner itself and returned artifact data.  Here is a typical work flow:
 * Create a scanner instance by passing in the set of scanners to use and a buffer of data to scan.  Call `available_scanners` for a complete list.
