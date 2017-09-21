@@ -6,7 +6,7 @@ where `custom_regex` is a regex pattern.  Internally, *be_scan* uses *liblightgr
 
 * Lightgrep Cheat Sheet: http://strozfriedberg.github.io/liblightgrep/resources/LightgrepSyntaxCheatSheet.pdf
 * Lightgrep syntax and other info: http://strozfriedberg.github.io/liblightgrep
-* The liblightgrep epository: https://github.com/LightboxTech/liblightgrep
+* The liblightgrep repository: https://github.com/LightboxTech/liblightgrep
 
 The `custom_regex` scanner will search for your custom patterns using both "UTF-8" and "UTF-16LE" character encoding formats.
 
