@@ -1,8 +1,6 @@
-The `custom_regex` scanner allows you to scan for your own regex patterns.  Add as many custom regex patterns as you like by calling this interface before creating your scan engine:
+The `custom_regex` scanner allows you to scan for your own regex patterns.
 
-    add_custom_regex_pattern(pattern)
-
-where `custom_regex` is a regex pattern.  Internally, *be_scan* uses *liblightgrep* which requires syntax that is very similar to standard regex syntax.  Here are some links to *lightgrep* and its regex syntax:
+Internally, *be_scan* uses *liblightgrep* which requires syntax that is very similar to standard regex syntax.  Here are some links to *lightgrep* and its regex syntax:
 
 * Lightgrep Cheat Sheet: http://strozfriedberg.github.io/liblightgrep/resources/LightgrepSyntaxCheatSheet.pdf
 * Lightgrep syntax and other info: http://strozfriedberg.github.io/liblightgrep
@@ -12,6 +10,16 @@ The `custom_regex` scanner will search for your custom patterns using both "UTF-
 
 To maintain good performance, please avoid the unbounded `S*` repetition operator in your regular expressions because really long matches cause slow performance.  Please instead use the bounded `S{n,m}` repetition operator.
 
-Clearing your regex patterns or adding to them will not effect your scanners.  The scanner program is set when you build your scan engine.
-
 If the same regex is entered more than once, it will be accepted once.
+
+# artscan_multi.py Users
+Create your custom regex file with one regular expression per line.
+
+# *be_scan* API users
+Add as many custom regex patterns as you like by calling this interface before creating your scan engine:
+
+    add_custom_regex_pattern(pattern)
+
+where `custom_regex` is a regex pattern.  
+
+Clearing your regex patterns or adding to them after you build your scan engine will not effect your scanners.  The scanner program is set when you build your scan engine.
