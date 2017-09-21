@@ -8,7 +8,7 @@ Optional input consists of:
 * The set of scanners to use, all scanners by default.
 * The maximum recursion depth for the forensic path.
 * Verbosity of runtime status.
-* A regex file containing a list of custom regular expressions to scan for.
+* A regex file containing a list of custom regular expressions to scan for, see [[Adding Custom regex Patterns]].
 
 # Output
 Output consists of all artifacts found, formatted as follows:
