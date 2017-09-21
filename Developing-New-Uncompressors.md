@@ -1,16 +1,16 @@
-This page describes what is necessary to add new uncompressors. There are two parts to uncompressors:
+This page describes what is necessary to develop new uncompressors. There are two parts to uncompressors:
 
-* The scanner part, in file [scan_uncompression.cpp](https://github.com/NPS-DEEP/be_scan/blob/master/src/scan_uncompression.cpp) which simply contains regex patterns for finding probable compression regions such as zip data.  Please see [[Adding New Scanners]] for this.
+* The scanner part, in file [scan_uncompression.cpp](https://github.com/NPS-DEEP/be_scan/blob/master/src/scan_uncompression.cpp) which simply contains regex patterns for finding probable compression regions such as zip data.  Please see [[Developing New Scanners]] for this.
 * Uncompression, which is the topic of this page.
 
-If you like, you may request that your scanner be merged into *be_scan*.
+If you like, you may request that your uncompressor be merged into *be_scan*.
 
 # Working with the Uncompressor `uncompressor_t`
-As described in [[Working with be_scan]], the uncompressor manages uncompression.  The uncompressor maintains a large scratch buffer.  Uncompressors are not threadsafe, so you may want one per thread.  You will add code in `uncompressor.uncompress` to see if data matches the pattern for your uncompressor, and, if it does, to call your uncompressor.
+As described in [[Using the be_scan API]], the uncompressor manages uncompression.  The uncompressor maintains a large scratch buffer.  Uncompressors are not threadsafe, so you may want one per thread.  You will add code in `uncompressor.uncompress` to see if data matches the pattern for your uncompressor, and, if it does, to call your uncompressor.
 
 # Working with Uncompressed data `uncompressed_t`
 You will return uncompressed data and status of success in structure `uncompressed_t`,
-Uncompressed data`uncompressed_t` data structure as output, which contains the uncompressed data and status of success, ref. [[Working with be_scan]].  Status will be "" unless there is an uncompression error, which your particular uncompressor can generate or it can be generated if memory for your buffer cannot be allocated.
+Uncompressed data`uncompressed_t` data structure as output, which contains the uncompressed data and status of success, ref. [[Using the be_scan API]].  Status will be "" unless there is an uncompression error, which your particular uncompressor can generate or it can be generated if memory for your buffer cannot be allocated.
 
 # Creating `uncompress_<your uncompressor>.cpp`
 Write your uncompress function.  Here is the general form:
