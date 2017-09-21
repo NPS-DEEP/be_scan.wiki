@@ -1,6 +1,6 @@
 The `custom_regex` scanner allows you to scan for your own regex patterns.  Add as many custom regex patterns as you like by calling this interface before creating your scan engine:
 
-    add_custom_regex(custom_regex)
+    add_custom_regex_pattern(pattern)
 
 where `custom_regex` is a regex pattern.  Internally, *be_scan* uses *liblightgrep* which requires syntax that is very similar to standard regex syntax.  Here are some links to *lightgrep* and its regex syntax:
 
