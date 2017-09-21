@@ -12,4 +12,6 @@ The `custom_regex` scanner will search for your custom patterns using both "UTF-
 
 To maintain good performance, please avoid the unbounded `S*` repetition operator in your regular expressions because really long matches cause slow performance.  Please instead use the bounded `S{n,m}` repetition operator.
 
-To help keep the *be_scan* API clean, *be_scan* does not provide a regex clear option and *be_scan* does not make sure that you add all your custom regex expressions before creating your scan engine.  Also note that if the same regex is entered more than once, it will be accepted once.
+Clearing your regex patterns or adding to them will not effect your scanners.  The scanner program is set when you build your scan engine.
+
+If the same regex is entered more than once, it will be accepted once.
