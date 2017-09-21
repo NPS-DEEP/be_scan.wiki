@@ -1,4 +1,4 @@
-This page describes what is necessary to develop your own new scanners.  Please see the existing `scan_*` scanners for examples.  We recommend that you develop your scanners on a *be_scan* clone.  If you like, you may request that your scanner be merged into *be_scan*.
+This page describes what is necessary to develop your own new scanners.  Please see existing `scan_*` scanners for examples.  We recommend that you develop on a *be_scan* clone.  If you like, you may request that your scanner be merged into *be_scan*.
 
 # Using `scanner_data_t`
 The `scanner_data_t` structure gets passed to your regex handler.  It contains all the information your handler needs to create complete `artifact_t` artifacts:
