@@ -20,6 +20,10 @@ Obtain the *be_scan* version and the list of available scanners:
 
   Use this to escape artifact text containing unprintable ASCII.
 
+* `add_custom_regex_pattern(pattern)`
+
+  Call this repeatedly to add your own custom patterns to scan for, see [[Adding Custom regex Patterns]].
+
 # Scan Engine
 Obtain a scan engine configured with your set of requested scanners.  It can be used by scanners.
 
