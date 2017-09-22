@@ -1,14 +1,21 @@
-`artscan.py` is an artifact scanner tool that uses *be_scan*, recursion down Forensic Paths, and multiple processors to scan for forensic artifacts in media images.
+The `artscan.py` tool scans media image files for digital artifacts.  Here are some highlights:
+
+* Scans recursively into compressed regions.
+* Scans using multiple processors.
+* Uses the *be_scan* library which uses the *lightgrep_wrapper* library which uses *liblightgrep*.
+* Is written in Python
 
 # Input
-Input takes the filename of a raw media image.
+Input consists of:
+
+* The filename of a raw media image file.
 
 Optional input consists of:
 
-* The set of scanners to use, all scanners by default.
-* The maximum recursion depth for the forensic path.
-* Verbosity of runtime status.
-* A regex file containing a list of custom regular expressions to scan for, see [[Adding Custom regex Patterns]].
+* The set of scanners to use, or all scanners by default.
+* The maximum recursion depth for the forensic path, 7 by default.
+* Verbosity of runtime status, no status by default.
+* An optional regex file containing a list of custom regular expressions to scan for, see [[Adding Custom regex Patterns]].
 
 # Output
 Output consists of all artifacts found, formatted as follows:
@@ -54,13 +61,15 @@ Here is the `artscan.py` usage output:
                             for
 
 # How artscan.py Works
-This section describes how `artscan.py` works.  Here are some highlights:
+## Highlights
+Summary:
 
-* It calculates media image regions and asynchronously runs processes that recursively scan their assigned region.
+* `artscan.py` calculates media image regions and asynchronously runs processes that recursively scan their assigned region.
 * Regions include 1MiB of overflow to catch artifacts and compressed data that extend into the next region.
-* You can modify `artscan.py` to skip artifacts or to improve `artifact` or `context` fields before reporting them.
+* You can modify `artscan.py` to skip unwanted artifacts or to customize `artifact` or `context` fields before reporting them.
 
-In detail, `artscan.py` works as follows:
+## The `main` Function
+The main entry of `artscan.py` works as follows:
 
 1) Parse input including the filename to scan and the file of custom regular expressions, if provided.
 1) If a custom regex file is provided: add each regex to `be_scan` via `add_custom_regex_pattern regex_pattern`.
@@ -69,7 +78,8 @@ In detail, `artscan.py` works as follows:
 1) For each page: create a future object to be run as a process on a CPU.  The future object consists of the `scan_range` function along with a tuple of parameters about the scan range, the input file, and depth and verbosity options.
 1) `artscan.py` then asynchronously runs each future object, printing the artifacts returned by each future object when it completes.
 
-As mentioned in the flow for `artscan.py`, each future object runs function `scan_range` on one range of the media image's data.  Here is the flow of the `scan_range` function:
+## The `scan_range` function
+As mentioned in the `main` function for `artscan.py`, each future object runs function `scan_range` on one range of the media image's data.  Here is the flow of the `scan_range` function:
 
 1) Create an empty list of `formatted_artifacts`.  Artifacts will be formatted as strings and put in this list as they are found.
 1) Create a scanner instance for processing this range.  Provide the immutable scan engine so the scanner can access the scan program to use, and provide and a fresh artifacts object so the scanner instance can have a place to put found artifacts.
@@ -87,6 +97,7 @@ As mentioned in the flow for `artscan.py`, each future object runs function `sca
     1) If the artifact generated uncompressed data and we want recursion then we call the `recurse` function to process the uncompressed buffer.  Parameters for `recurse` are the uncompressed buffer, the forensic path prefix leading up to the uncompressed buffer, the recursion depth which is one, the uncompressor in case it might be used agin, a reference to `formatted_artifacts` so that the `recurse` function can store artifacts that it finds, `max_depth` to protect `recurse` from recursive compression bombs, and `verbose` so that `recurse` can know how much runtime status to emit.
 1) Now all artifacts are processed and all recursion has completed, so we return the pickled list of formatted artifacts back to the main program.
 
+## The `recurse` Function
 As mentioned in the `scan_range` function, above, the `recurse` function scans uncompressed data and, if it finds compressed data, recursively calls `recurse` with the next, deeper, forensic path prefix.  Here is the flow of the `recurse` function:
 
 1) Open a scanner just for this buffer containing this uncompressed region.  Scanner objects are lightweight, they are basically structures with pointers, so it is cheap to have them come and go.
