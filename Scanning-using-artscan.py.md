@@ -1,4 +1,4 @@
-`artscan_multi.py` is an artifact scanner tool that uses *be_scan*, recursion down Forensic Paths, and multiple processors to scan for forensic artifacts in media images.
+`artscan.py` is an artifact scanner tool that uses *be_scan*, recursion down Forensic Paths, and multiple processors to scan for forensic artifacts in media images.
 
 # Input
 Input takes the filename of a raw media image.
@@ -19,7 +19,7 @@ For example file `testfile` might produce an `email` artifact at offset `100` of
 
     testfile email 100    aaa@bbb.com                       aaa@bbb.com                    
 
-And it might produce a `zip` artifact at offset `200`, where the calculated MD5 of the uncompressed data is `8ef6ce99fa6e5bbfac040cc51c98f0a9` and the uncompressed data is `94432` bytes in size.  Note that `artscan_multi.py` calculates the **MD5** of the uncompressed region and inserts it into the artifact record printed, along with the length of the uncompressed region.
+And it might produce a `zip` artifact at offset `200`, where the calculated MD5 of the uncompressed data is `8ef6ce99fa6e5bbfac040cc51c98f0a9` and the uncompressed data is `94432` bytes in size.  Note that `artscan.py` calculates the **MD5** of the uncompressed region and inserts it into the artifact record printed, along with the length of the uncompressed region.
 
     testfile zip 200    8ef6ce99fa6e5bbfac040cc51c98f0a9        94432
 
@@ -28,11 +28,11 @@ The uncompressed data may have an email artifact at offset 50 which may show up 
     testfile email 200-ZIP-50    ccc@ddd.com                       ccc@ddd.com                    
 
 # Usage
-Here is the `artscan_multi.py` usage output:
+Here is the `artscan.py` usage output:
 
-     usage: artscan_multi.py [-h] [-e ENABLED_SCANNERS] [-d {1,2,3,4,5,6,7}]
-                            [-v {0,1,2}] [-c CUSTOM_REGEX_FILE]
-                            filename
+    usage: artscan.py [-h] [-e ENABLED_SCANNERS] [-d {1,2,3,4,5,6,7}] [-v {0,1,2}]
+                      [-c CUSTOM_REGEX_FILE]
+                      filename
     
     Scan a file for forensic artifacts using multiple processes and recursion.
     
@@ -53,22 +53,23 @@ Here is the `artscan_multi.py` usage output:
                             a file containing custom regular expressions to scan
                             for
 
-# How artscan_multi.py Works
-This section describes how `artscan_multi.py` works.  Here are some highlights:
+# How artscan.py Works
+This section describes how `artscan.py` works.  Here are some highlights:
+
 * It calculates media image regions and asynchronously runs processes that recursively scan their assigned region.
 * Regions include 1MiB of overflow to catch artifacts and compressed data that extend into the next region.
-* You can modify `artscan_multi.py` to skip artifacts or to improve `artifact` or `context` fields before reporting them.
+* You can modify `artscan.py` to skip artifacts or to improve `artifact` or `context` fields before reporting them.
 
-In detail, `artscan_multi.py` works as follows:
+In detail, `artscan.py` works as follows:
 
 1) Parse input including the filename to scan and the file of custom regular expressions, if provided.
 1) If a custom regex file is provided: add each regex to `be_scan` via `add_custom_regex_pattern regex_pattern`.
 1) Build the scan engine.  It is immutable, so it is available as a global resource for scanner processes.
 1) Divide the work into pages plus some margin to catch artifacts that cross page boundaries.  Specifically, divide the work into pages of 128MiB with a 1MiB margin allowance.
 1) For each page: create a future object to be run as a process on a CPU.  The future object consists of the `scan_range` function along with a tuple of parameters about the scan range, the input file, and depth and verbosity options.
-1) `artscan_multi.py` then asynchronously runs each future object, printing the artifacts returned by each future object when it completes.
+1) `artscan.py` then asynchronously runs each future object, printing the artifacts returned by each future object when it completes.
 
-As mentioned in the flow for `artscan_multi.py`, each future object runs function `scan_range` on one range of the media image's data.  Here is the flow of the `scan_range` function:
+As mentioned in the flow for `artscan.py`, each future object runs function `scan_range` on one range of the media image's data.  Here is the flow of the `scan_range` function:
 
 1) Create an empty list of `formatted_artifacts`.  Artifacts will be formatted as strings and put in this list as they are found.
 1) Create a scanner instance for processing this range.  Provide the immutable scan engine so the scanner can access the scan program to use, and provide and a fresh artifacts object so the scanner instance can have a place to put found artifacts.
