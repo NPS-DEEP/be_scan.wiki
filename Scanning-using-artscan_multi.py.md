@@ -57,7 +57,7 @@ Here is the `artscan_multi.py` usage output:
 This section describes how `artscan_multi.py` works.  Here are some highlights:
 * It calculates media image regions and asynchronously runs processes that recursively scan their assigned region.
 * Regions include 1MiB of overflow to catch artifacts and compressed data that extend into the next region.
-* You can modify `artscan_multi.py` to skip artifacts or improve `artifact` or `context` fields before reporting them.
+* You can modify `artscan_multi.py` to skip artifacts or to improve `artifact` or `context` fields before reporting them.
 
 In detail, `artscan_multi.py` works as follows:
 
