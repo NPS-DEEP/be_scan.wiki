@@ -52,3 +52,35 @@ Here is the `artscan_multi.py` usage output:
       -c CUSTOM_REGEX_FILE, --custom_regex_file CUSTOM_REGEX_FILE
                             a file containing custom regular expressions to scan
                             for
+
+# How artscan_multi.py Works
+Under the hood, `artscan_multi.py` works as follows:
+
+1) Parse input including the filename to scan and the file of custom regular expressions, if provided.
+1) If a custom regex file is provided: add each regex to `be_scan` via `add_custom_regex_pattern regex_pattern`.
+1) Build the scan engine.  It is immutable, so it is available as a global resource for scanner processes.
+1) Divide the work into pages plus some margin to catch artifacts that cross page boundaries.  Specifically, divide the work into pages of 128MiB with a 1MiB margin allowance.
+1) For each page: create a future object to be run as a process on a CPU.  The future object consists of the `scan_range` function along with a tuple of parameters about the scan range, the input file, and depth and verbosity options.
+1) `artscan_multi.py` then asynchronously runs each future object, printing the artifacts returned by each future object when it completes.
+
+As mentioned in the above flow, each future object runs function `scan_range` on one range of the media image's data.  Here is the flow of the `scan_range` function:
+
+1) Create an empty list of `formatted_artifacts`.  Artifacts will be formatted as strings and put in this list as they are found.
+1) Create a scanner instance for processing this range.  Provide the immutable scan engine so the scanner can access the scan program to use, and provide and a fresh artifacts object so the scanner instance can have a place to put found artifacts.
+1) Scan the range using `scan_stream`.
+1) Scan the margin using `scan_fence_final`.  This captures artifacts that start in the range but extend into the margin.
+1) Iterate over each artifact and process it:
+    1) See if it is a compression artifact, specifically, *zip* or *gzip*.  If it is:
+        1) Prepare an uncompressor so we can uncompress artifact data and recursively scan into it.  The uncompressor takes up lots of memory (256*1024*1024 = 256MiB) so we make it process-global and never prepare it if we do not need it.
+        1) Identify the buffer region to uncompress, and uncompress it.  If it is less than 1MiB away from the end of the buffer, prepare a region with the buffer appended and uncompress that.
+        1) If there is nothing to uncompress, disregard this artifact and do not report it.
+        1) Since something does uncompress, we improve the artifact record so that it contains information about the uncompressed data: we put the MD5 hexdigest of the uncompressed data into the `artifact` field and we put the length of the uncompressed data in the `context` field.
+        1) We disregard this artifact and do not report it if it is obviously useless.  Specifically, we skip it if its MD5 is `8da7a0b0144fc58332b03e90aaf7ba25`.
+    1) Here we can check and massage artifact records for other artifact classes as we did for *zip* and *gzip*.  For example we can skip specific email addresses.  Currently, we have nothing else to prepare for, but this is where it would go if we did.
+    1) Now the artifact is as we want and we want it, so we add it to our list of `formatted_artifacts`.
+    1) If the artifact generated uncompressed data and we want recursion then we call the `recurse` function to process the uncompressed buffer.  Parameters for `recurse` are the uncompressed buffer, the forensic path prefix leading up to the uncompressed buffer, the recursion depth which is one, the uncompressor in case it might be used agin, a reference to `formatted_artifacts` so that the `recurse` function can store artifacts that it finds, `max_depth` to protect `recurse` from recursive compression bombs, and `verbose` so that `recurse` can know how much runtime status to emit.
+1) Now all artifacts are processed and all recursion has completed, so we return the pickled list of formatted artifacts back to the main program.
+
+As mentioned in the above flow, the `recurse` function scans uncompressed data and, if it finds compressed data, recursively calls `recurse` with the next, deeper, forensic path prefix.  Here is the flow of the `recurse` function:
+
+1) 
