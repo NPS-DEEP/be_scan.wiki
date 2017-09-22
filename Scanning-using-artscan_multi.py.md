@@ -54,7 +54,12 @@ Here is the `artscan_multi.py` usage output:
                             for
 
 # How artscan_multi.py Works
-Under the hood, `artscan_multi.py` works as follows:
+This section describes how `artscan_multi.py` works.  Here are some highlights:
+* It calculates media image regions and asynchronously runs processes that recursively scan their assigned region.
+* Regions include 1MiB of overflow to catch artifacts and compressed data that extend into the next region.
+* You can modify `artscan_multi.py` to skip artifacts or improve `artifact` or `context` fields before reporting them.
+
+In detail, `artscan_multi.py` works as follows:
 
 1) Parse input including the filename to scan and the file of custom regular expressions, if provided.
 1) If a custom regex file is provided: add each regex to `be_scan` via `add_custom_regex_pattern regex_pattern`.
@@ -63,7 +68,7 @@ Under the hood, `artscan_multi.py` works as follows:
 1) For each page: create a future object to be run as a process on a CPU.  The future object consists of the `scan_range` function along with a tuple of parameters about the scan range, the input file, and depth and verbosity options.
 1) `artscan_multi.py` then asynchronously runs each future object, printing the artifacts returned by each future object when it completes.
 
-As mentioned in the above flow, each future object runs function `scan_range` on one range of the media image's data.  Here is the flow of the `scan_range` function:
+As mentioned in the flow for `artscan_multi.py`, each future object runs function `scan_range` on one range of the media image's data.  Here is the flow of the `scan_range` function:
 
 1) Create an empty list of `formatted_artifacts`.  Artifacts will be formatted as strings and put in this list as they are found.
 1) Create a scanner instance for processing this range.  Provide the immutable scan engine so the scanner can access the scan program to use, and provide and a fresh artifacts object so the scanner instance can have a place to put found artifacts.
@@ -81,6 +86,11 @@ As mentioned in the above flow, each future object runs function `scan_range` on
     1) If the artifact generated uncompressed data and we want recursion then we call the `recurse` function to process the uncompressed buffer.  Parameters for `recurse` are the uncompressed buffer, the forensic path prefix leading up to the uncompressed buffer, the recursion depth which is one, the uncompressor in case it might be used agin, a reference to `formatted_artifacts` so that the `recurse` function can store artifacts that it finds, `max_depth` to protect `recurse` from recursive compression bombs, and `verbose` so that `recurse` can know how much runtime status to emit.
 1) Now all artifacts are processed and all recursion has completed, so we return the pickled list of formatted artifacts back to the main program.
 
-As mentioned in the above flow, the `recurse` function scans uncompressed data and, if it finds compressed data, recursively calls `recurse` with the next, deeper, forensic path prefix.  Here is the flow of the `recurse` function:
+As mentioned in the `scan_range` function, above, the `recurse` function scans uncompressed data and, if it finds compressed data, recursively calls `recurse` with the next, deeper, forensic path prefix.  Here is the flow of the `recurse` function:
 
-1) 
+1) Open a scanner just for this buffer containing this uncompressed region.  Scanner objects are lightweight, they are basically structures with pointers, so it is cheap to have them come and go.
+1) Scan the buffer using `scan_final` to scan and finalize scanning at the same time.  This is simpler than is done in `scan_range` which scans into overflow space.
+1) For each artifact found:
+    1) If the artifact is a compression artifact then uncompress its region, prepare it, and maybe skip it, as is done for `scan_range`.
+    1) Add the artifact to `formatted_artifacts`.
+    1) If the artifact is a compression artifact and recursion has not reached maximum depth: calculate the next recursion prefix and recurse to the `recurse` function providing the newly uncompressed buffer, the next recursion prefix, and the next recursion depth value.
