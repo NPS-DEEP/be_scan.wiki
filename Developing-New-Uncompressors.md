@@ -1,9 +1,9 @@
-This page describes what is necessary to develop new uncompressors. There are two parts to uncompressors:
+Uncompressors uncompress data that has been compressed or encoded.  For example *be_scan* provides *zip* and *gzip* uncompressors.  This page describes what is necessary to develop new uncompressors. There are two parts to uncompressors:
 
-* The scanner part, in file [scan_uncompression.cpp](https://github.com/NPS-DEEP/be_scan/blob/master/src/scan_uncompression.cpp) which simply contains regex patterns for finding probable compression regions such as zip data.  Please see [[Developing New Scanners]] for this.
+* The scanner part, in file [scan_uncompression.cpp](https://github.com/NPS-DEEP/be_scan/blob/master/src/scan_uncompression.cpp) which simply contains regex patterns for finding probable compression regions such as *zip* data.  Please see [[Developing New Scanners]] for this.
 * Uncompression, which is the topic of this page.
 
-If you like, you may request that your uncompressor be merged into *be_scan*.
+If you like, you may request that uncompressors you develop be merged into *be_scan*.
 
 # Working with the Uncompressor `uncompressor_t`
 As described in [[Using the be_scan API]], the uncompressor manages uncompression.  The uncompressor maintains a large scratch buffer.  Uncompressors are not threadsafe, so you may want one per thread.  You will add code in `uncompressor.uncompress` to see if data matches the pattern for your uncompressor, and, if it does, to call your uncompressor.
