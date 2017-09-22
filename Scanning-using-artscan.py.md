@@ -81,8 +81,9 @@ The main entry of `artscan.py` works as follows:
 ## The `scan_range` function
 As mentioned in the `main` function for `artscan.py`, each future object runs function `scan_range` on one range of the media image's data.  Here is the flow of the `scan_range` function:
 
+1) Open the media image file and seek to the offset containing the range to scan, then read the range and the margin content into buffers to scan.
 1) Create an empty list of `formatted_artifacts`.  Artifacts will be formatted as strings and put in this list as they are found.
-1) Create a scanner instance for processing this range.  Provide the immutable scan engine so the scanner can access the scan program to use, and provide and a fresh artifacts object so the scanner instance can have a place to put found artifacts.
+1) Create a scanner instance for scanning this range.  Provide the immutable scan engine so the scanner can access the scan program to use, and provide and a fresh artifacts object so the scanner instance can have a place to put found artifacts.
 1) Scan the range using `scan_stream`.
 1) Scan the margin using `scan_fence_final`.  This captures artifacts that start in the range but extend into the margin.
 1) Iterate over each artifact and process it:
