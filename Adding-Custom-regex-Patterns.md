@@ -6,7 +6,7 @@ Internally, *be_scan* uses *liblightgrep* which requires syntax that is very sim
 * Lightgrep syntax and other info: http://strozfriedberg.github.io/liblightgrep
 * The liblightgrep repository: https://github.com/LightboxTech/liblightgrep
 
-The `custom_regex` scanner will search for your custom patterns using both "UTF-8" and "UTF-16LE" character encoding formats.
+The `custom_regex` scanner is configured to search for your custom patterns using both "UTF-8" and "UTF-16LE" character encoding formats and to be case-insensitive.
 
 To maintain good performance, please avoid the unbounded `S*` repetition operator in your regular expressions because really long matches cause slow performance.  Please instead use the bounded `S{n,m}` repetition operator.
 
