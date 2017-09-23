@@ -1,4 +1,4 @@
-*be_scan* runs on Linux-based systems such as CentOS, Fedora, Red Hat.  Although *be_scan* has not been ported to work with MacOS or Windows, the port should be straightforward.
+*be_scan* runs on Linux-based systems such as CentOS, Fedora, Red Hat.  *be_scan* has not been ported to work with Windows.
 
 ## Download
 
