@@ -5,6 +5,9 @@ The `artscan.py` tool scans media image files for digital artifacts.  Here are s
 * Uses the *be_scan* library which uses the *lightgrep_wrapper* library which uses *liblightgrep*.
 * Is written in Python
 
+# Setup
+Be sure to set `PYTHONPATH` as described in the *be_scan* Library Setup for Python, [here](https://github.com/NPS-DEEP/be_scan/wiki/Installing-be_scan#python).  For a user setting install, also set your `PATH` variable to point to the *bin/* directory where `artscan.py` is installed, for example this might be: `export PATH=$HOME/local/bin:$PATH`.  For an administrator setting install, the *artscan.py* tool should already be visible.
+
 # Input
 Input consists of:
 
