@@ -1,4 +1,4 @@
-The *be_scan* API provides interfaces for creating a scan engine, for scanning buffers of data, for uncompressing regions of data, and for managing found artifacts.  The *be_scan* API is available in **C++**, **Python**, and **Java**.  The C++ header file is available at https://github.com/NPS-DEEP/be_scan/blob/master/src/be_scan.hpp.  Usage varies slightly by language.  Example usage is available here:
+The *be_scan* API provides interfaces for creating a scan engine, for scanning buffers of data, for uncompressing regions of data, and for managing found artifacts.  The *be_scan* API is available in **C++**, **Python**, and **Java**.  The C++ header file is available at https://github.com/NPS-DEEP/be_scan/blob/master/src/be_scan.hpp.  Usage varies slightly by language.  Example usage by language is available here:
 
 * C++: https://github.com/NPS-DEEP/be_scan/blob/master/test/basic_tests.cpp
 * Python: https://github.com/NPS-DEEP/be_scan/blob/master/python_bindings/artscan_multi.py
