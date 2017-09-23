@@ -68,7 +68,7 @@ Here is the `artscan.py` usage output:
 Summary:
 
 * `artscan.py` calculates media image regions and asynchronously runs processes that recursively scan their assigned region.
-* Regions include 1MiB of overflow to catch artifacts and compressed data that extend into the next region.
+* Overflow bytes just beyond the assigned region are used to catch artifacts and compressed data that extend into the next region.
 * You can modify `artscan.py` to skip unwanted artifacts or to customize `artifact` or `context` fields before reporting them.
 
 ## The `main` Function
