@@ -17,7 +17,33 @@ The build environment and requisite packages must be installed.  The following s
     sudo dnf install python-devel
     sudo dnf install libtool
 
-## Build and install locally
+Additionally, lightgrep and lightgrep_wrapper must be downloaded, compiled, and installed.
+
+### lightgrep
+Install dependencies: Boost headers 1.49+ and ICU 1.48+, then:
+
+    git clone --recursive git://github.com/LightboxTech/liblightgrep.git
+    cd liblightgrep
+    autoreconf -fi
+    ./configure
+    make -j4
+    sudo make install
+
+For more detail please see https://github.com/strozfriedberg/liblightgrep/blob/master/BUILD.md.
+
+### lightgrep_wrapper
+
+    git clone https://github.com/NPS-DEEP/lightgrep_wrapper.git
+    cd lightgrep_wrapper
+    ./bootstrap.sh
+    mkdir build
+    cd build
+    ../configure
+    make
+    make check
+    sudo make install
+
+## Build and install as administrator
 
     cd be_scan
     ./bootstrap.sh
@@ -30,18 +56,14 @@ The build may be checked by typing `make check`.  All tests should pass.
 
 Currently, `make install` must be run before `make check` for Python tests to pass.
 
-## Build and install as administrator
-Same as installing locally, but for `configure`, just type `../configure`.
+## Build and install locally
+Same as installing as administrator, but do not use sudo and for `configure`, instead type `configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib`.
+
+## Build and install on CentOS 6.8
+Building liblightgrep on an older OS with an incompatible older C++ compiler and building as a user rather than as an administrator is a challenge.  Steps for building GCC, Boost, liblightgrep, lightgrep_wrapper, and be_scan all in your own user space on a CentOS 6.8 system are available here: https://github.com/NPS-DEEP/lightgrep_wrapper/wiki/Notes-for-building-on-CentOS-6.8.
 
 ## Tests
 You may validate your **C++**, **Python**, and **Java** installation by typing `make check`.  You must type `make install` first for Python tests to pass because Python tests require packages from `PYTHONPATH`.
-
-## Using the *be_scan* interfaces
-The *be_scan* interfaces include the scanner itself and returned artifact data.  Here is a typical work flow:
-* Create a scanner instance by passing in the set of scanners to use and a buffer of data to scan.  Call `available_scanners` for a complete list.
-* Obtain and use artifacts by calling `next()` until you get an empty artifact, meaning the scanning is done.  Artifacts from decompression (zip/gzip) contain buffers that must be cleared or else you will have a memory leak.  Specifically, if `has_new_buffer()` is `true` then call `delete_new_buffer`.
-
-For example usage, please see the unit test files at `test/basic_tests.cpp`, `python_bindings/test_be_scan.py`, or `java_bindings/Tests.java`.
 
 ## *be_scan* Library Setup
 To run your code with *be_scan*, compile or configure your system depending on the language you are using:
