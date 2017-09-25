@@ -12,14 +12,14 @@ To maintain good performance, please avoid the unbounded `S*` repetition operato
 
 If the same regex is entered more than once, it will be accepted once.
 
-# artscan_multi.py Users
-Create your custom regex file with one regular expression per line.
+# artscan.py Users
+If you are using *be_scan* through the `artscan.py` tool, Create your custom regex file with one regular expression per line.
 
 # *be_scan* API users
-Add as many custom regex patterns as you like by calling this interface before creating your scan engine:
+If you are calling the *be_scan* library from your code, add as many custom regex patterns as you like by calling this interface before creating your scan engine:
 
     add_custom_regex_pattern(pattern)
 
-where `custom_regex` is a regex pattern.  
+where `pattern` is a regex pattern.  
 
-Clearing your regex patterns or adding to them after you build your scan engine will not effect your scanners.  The scanner program is set when you build your scan engine.
+Clearing your regex patterns or adding to them after you build your scan engine will not affect your scanners.  The scanner program is set when you build your scan engine.
