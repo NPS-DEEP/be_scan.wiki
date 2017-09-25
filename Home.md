@@ -4,13 +4,13 @@ Welcome to the **be_scan** wiki!
 
 In addition to scanning, *be_scan* includes uncompression interfaces, enabling recursive scanning capability.
 
-We offer scanner tool `artscan.py` which scans a media image file and produces formatted output.  **Python** reads the media image, provides multiple processor support, and collects the artifacts.  The **be_scan library** performs the scanning and uncompression.
+We offer scanner tool `artscan.py` which scans a media image file and produces formatted output.  **Python** reads the media image, provides multiple processor support, and collects artifacts.  The **be_scan library** performs the scanning and uncompression.
 
 We recommend *be_scan* for:
 
 * Embedded applications.
-* Big-data processing.
 * Your own custom needs.
+* Big-data processing.
 * Or use it through the `artscan.py` tool.
 
 # Highlights
