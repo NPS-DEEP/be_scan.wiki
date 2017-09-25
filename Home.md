@@ -1,8 +1,8 @@
 Welcome to the **be_scan** wiki!
 
-*be_scan* is a scanner library for scanning for digital forensic artifacts.  It does the heavy work of scanning and returning found artifacts.  It does not read files or store found artifacts.  Use *be_scan* to scan what you like and consume found artifacts as you like using *be_scan*'s **Python** or **Java** bindings.
+*be_scan* is a scanner library for scanning for digital forensic artifacts.  It does the heavy work of scanning and returning found artifacts.  It does not read files or store found artifacts.  Use *be_scan* to scan what you like and consume found artifacts as you like using *be_scan*'s **Python** or **Java** language bindings.
 
-In addition to scanning, *be_scan* includes an uncompression library, enabling recursive scanning capability.
+In addition to scanning, *be_scan* includes uncompression interfaces, enabling recursive scanning capability.
 
 We offer scanner tool `artscan.py` which scans a media image file and produces formatted output.  **Python** reads the media image, provides multiple processor support, and collects the artifacts.  The **be_scan library** performs the scanning and uncompression.
 
