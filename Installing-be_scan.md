@@ -1,10 +1,10 @@
-*be_scan* runs on Linux-based systems such as CentOS, Fedora, Red Hat.  *be_scan* has not been ported to work with Windows.
+*be_scan* runs on Linux-based systems.  *be_scan* has not been ported to work with Windows.
 
 ## Download
 
     git clone https://github.com/NPS-DEEP/be_scan.git
 
-## Setup
+## Build and Install on Fedora
 The build environment and requisite packages must be installed.  The following setup is recommended for Fedora 25.  For your system, syntax may vary:
 
     sudo dnf update
