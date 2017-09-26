@@ -1,6 +1,6 @@
 This page describes what is necessary to develop your own scanner.  Please see existing `scan_*` scanners for examples.  We recommend that you develop on a *be_scan* clone.  If you like, you may request that your scanners be merged into *be_scan*.
 
-# Working With `scanner_data_t`
+# Working with `scanner_data_t`
 The `scanner_data_t` structure gets passed to your regex handler.  It contains all the information your handler needs to create complete `artifact_t` artifacts:
 
 * `artifacts_t` contains the artifacts FIFO queue that you will `put` `artifact_t` artifacts onto.
