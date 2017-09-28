@@ -48,7 +48,7 @@ For more detail please see https://github.com/strozfriedberg/liblightgrep/blob/m
     cd be_scan
     ./bootstrap.sh
     mkdir build; cd build
-    ../configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+    ../configure
     make
     make install
 
